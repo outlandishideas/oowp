@@ -39,6 +39,23 @@ class WpThemeHelper
     }
 
     /**
+     * @param $relativePath
+     * @return string
+     */
+    public function siteUrl($relativePath = '') : string
+    {
+        $relativePath = ltrim($relativePath, '/ ');
+        if (str_contains($relativePath, '?')) {
+            $parts = explode('?', $relativePath, 2);
+            $relativePath = $parts[0];
+            $query = '?' . $parts[1];
+        } else {
+            $query = '';
+        }
+        return home_url(null, null) . '/' . ($relativePath ? trim($relativePath, '/ ') . '/' : '') . $query;
+    }
+    
+    /**
      * Gets the url for an asset in this theme.
      * With no argument, this is just the root directory of this theme
      *
