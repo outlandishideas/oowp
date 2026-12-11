@@ -104,9 +104,20 @@ class AdminUtils
 
                         $count = $numPosts->publish;
                         $text = number_format_i18n($count) . ' ' . _n($singular, $plural, intval($count));
-                        $icon = $postTypeObject->menu_icon ? '<span class="dashicons ' . $postTypeObject->menu_icon . '"></span>' : '';
-                        $iconSuffix = $icon ? 'icon' : 'no-icon';
-                        $items[] = "<div class='post-type-{$iconSuffix} {$postType}-count'>{$icon}<a href='edit.php?post_type={$postType}'>$text</a></div>";
+                        $icon = '';
+                        if ($postTypeObject->menu_icon) {
+                            if (str_starts_with($postTypeObject->menu_icon, 'dashicons-')) {
+                                $icon = '<span class="dashicons ' . $postTypeObject->menu_icon . '"></span>';
+                            } elseif (wp_is_valid_icon_name($postTypeObject->menu_icon)) {
+                                $icon = wp_get_icon($postTypeObject->menu_icon);
+                            }
+                        }
+                        $classes = implode(' ', [
+                            'post-type-count',
+                            'post-type-count-' . ($icon ? 'icon' : 'no-icon'),
+                            $postType . '-count'
+                        ]);
+                        $items[] = "<a class='{$classes}' href='edit.php?post_type={$postType}'>{$icon} $text</a>";
                     }
                 }
                 return $items;
