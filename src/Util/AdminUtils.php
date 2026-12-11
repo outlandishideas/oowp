@@ -109,7 +109,12 @@ class AdminUtils
                             if (str_starts_with($postTypeObject->menu_icon, 'dashicons-')) {
                                 $icon = '<span class="dashicons ' . $postTypeObject->menu_icon . '"></span>';
                             } elseif (wp_is_valid_icon_name($postTypeObject->menu_icon)) {
-                                $icon = wp_get_icon($postTypeObject->menu_icon);
+                                $parts = explode('/', $postTypeObject->menu_icon);
+                                $args = [
+                                    'size' => 20,
+                                    'class' => 'icon-collection-' . $parts[0] . ' icon-name-' . $parts[1]
+                                ];
+                                $icon = wp_get_icon($postTypeObject->menu_icon, $args);
                             }
                         }
                         $classes = implode(' ', [

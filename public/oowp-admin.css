@@ -10,10 +10,5 @@
 }
 
 #dashboard_right_now .post-type-count svg {
-  width: 20px;
-  height: 20px;
   fill: currentColor;
-}
-#dashboard_right_now .post-type-count svg path {
-  transform: scale(0.9);
 }
